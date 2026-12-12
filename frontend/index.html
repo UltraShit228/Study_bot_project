@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>StudyBot — Чат</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <button id="new-chat-btn" class="new-chat-btn">+ Новый диалог</button>
+        <div id="sessions-list" class="sessions-list"></div>
+        <button id="logout-btn" class="logout-btn">Выйти</button>
+    </aside>
+
+    <main class="chat-area">
+        <div id="messages-box" class="messages-box">
+            <div class="empty-hint">Выберите диалог слева или создайте новый</div>
+        </div>
+        <form id="message-form" class="input-form">
+            <input type="text" id="message-input" placeholder="Задайте вопрос боту..." autocomplete="off" required>
+            <button type="submit">Отправить</button>
+        </form>
+    </main>
+
+    <script src="js/storage.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/chat.js"></script>
+</body>
+</html>

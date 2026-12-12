@@ -1,0 +1,40 @@
+* { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f0f2f5;
+}
+.auth-box {
+    background: white;
+    padding: 32px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 380px;
+}
+h2 { margin-top: 0; text-align: center; color: #1f2937; }
+input {
+    width: 100%;
+    padding: 10px 12px;
+    margin-bottom: 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 14px;
+}
+button {
+    width: 100%;
+    padding: 10px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    cursor: pointer;
+}
+button:hover { background: #1d4ed8; }
+.link-text { text-align: center; margin-top: 16px; font-size: 14px; }
+.link-text a { color: #2563eb; text-decoration: none; }
+.error { color: #dc2626; font-size: 13px; margin-bottom: 10px; text-align: center; }
