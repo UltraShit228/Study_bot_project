@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -7,17 +8,34 @@
 </head>
 <body>
     <aside class="sidebar">
-        <button id="new-chat-btn" class="new-chat-btn">+ Новый диалог</button>
+        <button id="new-chat-btn" class="new-chat-btn" type="button">
+            + Новый диалог
+        </button>
+
         <div id="sessions-list" class="sessions-list"></div>
-        <button id="logout-btn" class="logout-btn">Выйти</button>
+
+        <button id="logout-btn" class="logout-btn" type="button">
+            Выйти
+        </button>
     </aside>
 
     <main class="chat-area">
         <div id="messages-box" class="messages-box">
-            <div class="empty-hint">Выберите диалог слева или создайте новый</div>
+            <div class="empty-hint">
+                Выберите диалог слева или создайте новый
+            </div>
         </div>
+
         <form id="message-form" class="input-form">
-            <input type="text" id="message-input" placeholder="Задайте вопрос боту..." autocomplete="off" maxlength="2000" required>
+            <input
+                type="text"
+                id="message-input"
+                placeholder="Задайте вопрос боту..."
+                autocomplete="off"
+                maxlength="2000"
+                required
+            >
+
             <button type="submit">Отправить</button>
         </form>
     </main>
