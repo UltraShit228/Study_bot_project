@@ -58,7 +58,6 @@ async function loadSessions() {
 
     sessionsList.replaceChildren();
 
-    // Проверяем, существует ли выбранный диалог.
     const activeSessionExists = sessions.some(
         session => Number(session.id) === Number(currentSessionId)
     );
@@ -142,7 +141,6 @@ async function selectSession(sessionId) {
     }
 }
 
-// Создание нового диалога
 document.getElementById("new-chat-btn").addEventListener(
     "click",
     async () => {
@@ -160,7 +158,6 @@ document.getElementById("new-chat-btn").addEventListener(
     }
 );
 
-// Отправка сообщения
 messageForm.addEventListener("submit", async (event) => {
     event.preventDefault();
 
@@ -174,7 +171,6 @@ messageForm.addEventListener("submit", async (event) => {
     messageInput.disabled = true;
 
     try {
-        // Если диалог не выбран, создаём новый.
         if (currentSessionId === null) {
             const newSession = await apiRequest(
                 "/chat/session",
@@ -187,7 +183,6 @@ messageForm.addEventListener("submit", async (event) => {
             await loadSessions();
         }
 
-        // Сохраняем ID перед отправкой сообщения.
         const sessionIdForMessage = currentSessionId;
         saveCurrentSession();
 
@@ -205,7 +200,6 @@ messageForm.addEventListener("submit", async (event) => {
 
         appendMessage("bot", botMsg.content);
 
-        // Проверяем, что текущий диалог не изменился.
         if (currentSessionId === sessionIdForMessage) {
             saveCurrentSession();
         }
@@ -222,14 +216,12 @@ messageForm.addEventListener("submit", async (event) => {
     }
 });
 
-// Выход из аккаунта
 document.getElementById("logout-btn").addEventListener("click", () => {
     sessionStorage.removeItem(ACTIVE_SESSION_KEY);
     Storage.removeToken();
     window.location.href = "login.html";
 });
 
-// Первоначальная загрузка и восстановление открытого диалога
 async function initializeChat() {
     await loadSessions();
 
