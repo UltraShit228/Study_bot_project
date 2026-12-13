@@ -9,10 +9,13 @@ from app.models.message import Message
 from app.models.session import ChatSession
 from app.models.user import User
 from app.database import Base
+from app.config import settings
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.
 config = context.config
+# Use the same DATABASE_URL as the application (.env), not a separate hard-coded URL.
+config.set_main_option("sqlalchemy.url", settings.DATABASE_URL.replace("%", "%%"))
 
 # Interpret the config file for Python logging.
 # This line sets up loggers basically.
