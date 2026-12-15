@@ -42,7 +42,7 @@ StudyBot — учебное веб-приложение в формате чат
 ## Структура проекта
 
 ```text
-StudyBot/
+main_project/
 ├── backend/
 │   ├── app/
 │   │   ├── main.py
@@ -64,12 +64,25 @@ StudyBot/
 │   │       ├── auth.py
 │   │       └── bot.py
 │   ├── migrations/
+│   │   ├── versions
+│   │   ├── env.py
+│   │   ├── README
+│   │   ├── script.py.mako
 │   ├── tests/
+│   │   ├── confest.py
+│   │   ├── test_auth.py
+│   │   ├── test_chat.py
 │   ├── alembic.ini
 │   └── requirements.txt
 ├── frontend/
 │   ├── css/
+│   │   ├── auth.css
+│   │   ├── style.css
 │   ├── js/
+│   │   ├── api.js
+│   │   ├── auth.js
+│   │   ├── chat.js
+│   │   ├── storage.js
 │   ├── index.html
 │   ├── login.html
 │   └── register.html
